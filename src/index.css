@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import url("https://fonts.cdnfonts.com/css/general-sans");
+
+/* ============================================
+   FONT VARIABLES
+============================================ */
+@theme {
+  --font-general: "General Sans", sans-serif;
+  --font-zentry: "zentry";
+  --font-circular-web: "circular-web";
+  --font-robert-regular: "robert-regular";
+  --font-robert-medium: "robert-medium";
+}
+
+/* ============================================
+   GLOBAL STYLES
+============================================ */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100vw;
+  overflow-x: hidden;
+  background-color: #dfdff0;
+  font-family: var(--font-general);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   PARALLAX & SMOOTH SCROLL
+============================================ */
+.parallax-container {
+  position: relative;
+  width: 100%;
+  height: 120vh;
+  overflow: hidden;
+  perspective: 1px;
+}
+
+.parallax-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  transform: translateZ(-0.4px) scale(1.4);
+  filter: brightness(0.9);
+  transition: transform 0.6s ease-out;
+}
+
+.parallax-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding-top: 50vh;
+  color: white;
+  font-family: var(--font-circular-web);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* ============================================
+   CUSTOM UTILITIES
+============================================ */
+@layer utilities {
+  .border-hsla {
+    border: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .nav-hover-btn {
+    position: relative;
+    margin-left: 2.5rem;
+    font-family: var(--font-general);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: rgb(239 246 255);
+    cursor: pointer;
+  }
+
+  .nav-hover-btn::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    transform-origin: bottom right;
+    transform: scaleX(0);
+    background: #1e293b;
+    transition: transform 0.3s cubic-bezier(0.65, 0.05, 0.36, 1);
+  }
+
+  .dark .nav-hover-btn::after {
+    background: white;
+  }
+
+  .nav-hover-btn:hover::after {
+    transform-origin: bottom left;
+    transform: scaleX(1);
+  }
+
+  .floating-nav {
+    background: black;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .mask-clip-path {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .special-font b {
+    font-family: var(--font-zentry);
+    font-feature-settings: "ss01" on;
+  }
+
+  .hero-heading {
+    text-transform: uppercase;
+    font-family: var(--font-zentry);
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 12rem);
+  }
+
+  .about-subtext {
+    position: absolute;
+    bottom: -80dvh;
+    left: 50%;
+    width: 100%;
+    max-width: 34rem;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: var(--font-circular-web);
+    font-size: 1.125rem;
+  }
+
+  .about-image {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 20;
+    height: 60vh;
+    width: 30vw;
+    transform: translateX(-50%);
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .animated-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: white;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.8;
+    padding-inline: 2rem;
+  }
+
+  .animated-word {
+    opacity: 0;
+    font-weight: 900;
+    font-family: var(--font-zentry);
+    transform: translate3d(10px, 51px, -60px) rotateY(60deg) rotateX(-40deg);
+    transform-origin: 50% 50% -150px !important;
+    will-change: opacity, transform;
+  }
+}
+
+/* ============================================
+   ANIMATION KEYFRAMES
+============================================ */
+@keyframes reveal-word-3d {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes parallax-image-scroll {
+  from {
+    background-position: center 0%;
+  }
+  to {
+    background-position: center 100%;
+  }
+}
+
+/* ============================================
+   SCROLL-TRIGGERED EFFECTS
+============================================ */
+.animated-word {
+  animation: reveal-word-3d 1s ease-out forwards;
+  animation-timeline: view();
+  animation-range: entry 25% cover 50%;
+}
+
+.bento-tilt_1,
+.bento-tilt_2 {
+  background: #1a1a2e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  opacity: 0;
+  animation: fade-in-up 1s ease-out forwards;
+  animation-timeline: view();
+  animation-range: entry 10% cover 40%;
+  transition: transform 0.4s ease;
+}
+
+.bento-tilt_1:hover,
+.bento-tilt_2:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.05);
+}
+
+/* ============================================
+   GALLERY PARALLAX
+============================================ */
+.gallery-container {
+  position: relative;
+  width: 100%;
+  background: #0a0a14;
+  padding: 10vh 0;
+  color: white;
+  overflow: hidden;
+}
+
+.gallery-title {
+  font-family: var(--font-zentry);
+  font-size: clamp(3rem, 8vw, 6rem);
+  text-transform: uppercase;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 5vh;
+  opacity: 0;
+  animation: fade-in-up 1s ease-out forwards;
+  animation-timeline: view();
+}
+
+.gallery-sticky-wrapper {
+  position: relative;
+  width: 80%;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 300vh;
+}
+
+.gallery-item {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gallery-img {
+  width: 90%;
+  height: 80vh;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  background-size: cover;
+  background-position: center center;
+  animation: parallax-image-scroll linear forwards;
+  animation-timeline: view();
+}
+@keyframes bounceY {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-bounceY {
+  animation: bounceY 0.6s infinite ease-in-out;
+}
+
+.floating-nav {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+.contact-clip-path-1 {
+  clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
+}
+.contact-clip-path-2 {
+  clip-path: polygon(10% 0, 90% 20%, 100% 100%, 0 80%);
+}
+.story-img-container {
+  perspective: 1000px;
+}
+
+.story-img-mask {
+  position: relative;
+  overflow: hidden;
+}
+
+.story-img-content img {
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+@media (max-width: 300px) {
+  .app {
+    width: 100%; /* "full" is not valid in CSS, use 100% */
+  }
+}
